@@ -3,7 +3,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Progress } from '@/components/ui/progress'
 import { Badge } from '@/components/ui/badge'
 import { getProgressToNextLevel } from '@/lib/gamification/xp-calculator'
-import { Trophy, Flame, CheckCircle2, Target } from 'lucide-react'
+import Link from 'next/link'
+import { Trophy, Flame, CheckCircle2, Target, BarChart3 } from 'lucide-react'
 import {
     getCurrentUser,
     getGamificationStats,
@@ -43,6 +44,12 @@ export default async function DashboardPage() {
                 <p className="text-muted-foreground mt-2 text-sm sm:text-base">
                     Here&apos;s your productivity overview
                 </p>
+                <Link
+                    href="/dashboard/analytics"
+                    className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+                >
+                    <BarChart3 className="h-4 w-4" /> View analytics
+                </Link>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

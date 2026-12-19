@@ -45,8 +45,8 @@ async function applyMigrations() {
         console.log('✅ All migrations applied successfully!')
         return true
 
-    } catch (error: any) {
-        console.error('❌ Migration failed:', error.message)
+    } catch (error: unknown) {
+        console.error('❌ Migration failed:', (error instanceof Error ? error.message : String(error)))
         return false
     }
 }

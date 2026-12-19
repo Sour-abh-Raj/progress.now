@@ -310,14 +310,19 @@ level = floor(sqrt(totalXP / 100)) + 1
 - [x] Level progression
 - [x] Streak tracking
 - [x] Badge system
-- [ ] Analytics charts (Recharts)
-- [ ] Productivity heatmap
-- [ ] Activity graphs
+- [x] Analytics charts (Recharts)
+- [x] Productivity heatmap
+- [x] Activity graphs
 
 ### Phase 9: Export & Backup
-- [ ] JSON export
-- [ ] CSV export
+- [x] JSON export
+- [x] CSV export
 - [ ] Manual backup trigger
+
+### Android & subscriptions
+- [x] Android app (Trusted Web Activity) in `android/`
+- [x] Google Play subscriptions (Pro unlocks Analytics)
+- [ ] Play Store release: see [docs/PLAY_STORE_RELEASE.md](docs/PLAY_STORE_RELEASE.md)
 
 ### Phase 10: Testing
 - [ ] Unit tests (Vitest)

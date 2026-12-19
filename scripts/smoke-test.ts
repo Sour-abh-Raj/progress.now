@@ -26,11 +26,11 @@ async function smokeTest() {
             passed: true
         })
         console.log('✅ Supabase client created')
-    } catch (error: any) {
+    } catch (error: unknown) {
         testResults.push({
             name: 'Create Supabase Client',
             passed: false,
-            error: error.message
+            error: error instanceof Error ? error.message : String(error)
         })
         console.log('❌ Failed to create Supabase client')
         return
@@ -293,6 +293,6 @@ function printSummary() {
 }
 
 smokeTest().catch((error) => {
-    console.error('\n❌ Smoke test crashed:', error.message)
+    console.error('\n❌ Smoke test crashed:', (error instanceof Error ? error.message : String(error)))
     process.exit(1)
 })

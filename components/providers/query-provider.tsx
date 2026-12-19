@@ -18,7 +18,7 @@ export function QueryProvider({ children }: { children: React.ReactNode }) {
                         // Refetch on window focus for fresh data
                         refetchOnWindowFocus: false,
                         // Avoid surprise network churn when reconnecting from flaky networks
-                        refetchOnReconnect: false,
+                        refetchOnReconnect: true,
                         // Don't refetch on mount if data is fresh
                         refetchOnMount: false,
                     },

@@ -58,8 +58,8 @@ export async function updateStreak(userId: string): Promise<{
 
     const streakBroken = checkStreakBreak(lastActivityDate)
 
-    let currentStreak = streakBroken ? 1 : stats.current_streak + 1
-    let xpEarned = calculateStreakXP(currentStreak)
+    const currentStreak = streakBroken ? 1 : stats.current_streak + 1
+    const xpEarned = calculateStreakXP(currentStreak)
 
     // Update gamification stats
     const { error: updateError } = await supabase

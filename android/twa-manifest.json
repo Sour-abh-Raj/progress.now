@@ -1,0 +1,44 @@
+{
+  "packageId": "com.sourabhraj.progressnow",
+  "host": "progress-now.vercel.app",
+  "name": "Progress Now",
+  "launcherName": "Progress Now",
+  "display": "standalone",
+  "orientation": "portrait",
+  "themeColor": "#10B981",
+  "themeColorDark": "#0F172A",
+  "navigationColor": "#0F172A",
+  "navigationColorDark": "#0F172A",
+  "navigationDividerColor": "#0F172A",
+  "navigationDividerColorDark": "#0F172A",
+  "backgroundColor": "#0F172A",
+  "enableNotifications": false,
+  "startUrl": "/dashboard",
+  "iconUrl": "https://progress-now.vercel.app/icons/icon-512.png",
+  "maskableIconUrl": "https://progress-now.vercel.app/icons/icon-maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./upload-keystore.jks",
+    "alias": "upload"
+  },
+  "appVersionCode": 1,
+  "appVersion": "1.0.0",
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://progress-now.vercel.app/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {
+    "playBilling": {
+      "enabled": true
+    }
+  },
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://progress-now.vercel.app/",
+  "minSdkVersion": 24,
+  "fingerprints": []
+}

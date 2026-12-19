@@ -1,15 +1,15 @@
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
+
+const subscribe = () => () => {}
 
 /**
  * Hook to ensure component is mounted before rendering
  * Prevents hydration mismatches between server and client
  */
 export function useMounted() {
-    const [mounted, setMounted] = useState(false)
-
-    useEffect(() => {
-        setMounted(true)
-    }, [])
-
-    return mounted
+    return useSyncExternalStore(
+        subscribe,
+        () => true,
+        () => false
+    )
 }

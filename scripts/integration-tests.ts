@@ -55,11 +55,11 @@ async function testDatabase() {
                     message: 'Table accessible'
                 })
             }
-        } catch (err: any) {
+        } catch (err: unknown) {
             results.push({
                 name: `Database - ${table} table`,
                 passed: false,
-                message: `Exception: ${err.message}`
+                message: `Exception: ${err instanceof Error ? err.message : String(err)}`
             })
         }
     }
@@ -160,8 +160,8 @@ async function main() {
         await testAuth()
         await testDatabase()
         await printResults()
-    } catch (error: any) {
-        console.error('\n❌ Test suite failed:', error.message)
+    } catch (error: unknown) {
+        console.error('\n❌ Test suite failed:', (error instanceof Error ? error.message : String(error)))
         process.exit(1)
     }
 }

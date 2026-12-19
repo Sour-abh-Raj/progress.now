@@ -12,6 +12,7 @@ import {
     CheckSquare,
     FolderKanban,
     Lightbulb,
+    BarChart3,
     Settings,
     LogOut,
     Menu,
@@ -24,11 +25,13 @@ import { prefetchProjects, PROJECTS_QUERY_KEY } from '@/lib/hooks/use-projects'
 import { prefetchResearch, RESEARCH_QUERY_KEY } from '@/lib/hooks/use-research'
 
 const navigation = [
-    { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard, queryKey: null },
-    { name: 'TODOs', href: '/dashboard/todos', icon: CheckSquare, queryKey: TODOS_QUERY_KEY },
-    { name: 'Projects', href: '/dashboard/projects', icon: FolderKanban, queryKey: PROJECTS_QUERY_KEY },
-    { name: 'Research', href: '/dashboard/research', icon: Lightbulb, queryKey: RESEARCH_QUERY_KEY },
-    { name: 'Settings', href: '/dashboard/settings', icon: Settings, queryKey: null },
+    { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard, queryKey: null, bottomNav: true },
+    { name: 'TODOs', href: '/dashboard/todos', icon: CheckSquare, queryKey: TODOS_QUERY_KEY, bottomNav: true },
+    { name: 'Projects', href: '/dashboard/projects', icon: FolderKanban, queryKey: PROJECTS_QUERY_KEY, bottomNav: true },
+    { name: 'Research', href: '/dashboard/research', icon: Lightbulb, queryKey: RESEARCH_QUERY_KEY, bottomNav: true },
+    // Analytics stays out of the 5-slot bottom bar; it's in the menu and linked from the dashboard.
+    { name: 'Analytics', href: '/dashboard/analytics', icon: BarChart3, queryKey: null, bottomNav: false },
+    { name: 'Settings', href: '/dashboard/settings', icon: Settings, queryKey: null, bottomNav: true },
 ]
 
 export function DashboardNav() {
@@ -179,7 +182,7 @@ export function DashboardNav() {
                 aria-label="Mobile navigation"
             >
                 <div className="grid grid-cols-5 h-16">
-                    {navigation.map((item) => {
+                    {navigation.filter((item) => item.bottomNav).map((item) => {
                         const isActive = pathname === item.href
                         const Icon = item.icon
                         return (
